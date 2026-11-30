@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+.codegraph/
+graphify-out/
