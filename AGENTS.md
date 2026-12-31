@@ -7,7 +7,7 @@ done.
 
 ## What this repo is
 
-A Python backup utility for Shanios: a CLI and GTK4 UI (`shani_backup`)
+A Python backup utility for Shani OS: a CLI and GTK4 UI (`shani_backup`)
 that manages **btrfs** snapshots (see `btrfs.py`), with a `config.py`
 (GSettings-backed) and `ui/main_window.py`. It is **not** a web site and
 has no build step — it is a desktop app consumed by the OS shell. The
@@ -25,7 +25,7 @@ If you haven't seen it work (or fail) for real, it isn't verified.
 ## Test harness: shani-testbed (use it - and improve it, never invent around it)
 
 The ecosystem's real test harness is the sibling repo **`../shani-testbed`**
-(read its `README.md` and `AGENTS.md`). It installs a real ShaniOS image with
+(read its `README.md` and `AGENTS.md`). It installs a real Shani OS image with
 the real installer, boots its slots (`systemd-nspawn`, and UEFI + TPM VMs),
 runs real deploys and rollbacks, drives GUI apps through their accessibility
 tree, and checks web pages in a real headless browser. Every command runs from
@@ -139,7 +139,7 @@ rather than writing in a generic format.
 - **Schema compiles but isn't installed in a bare checkout.** `glib-compile-schemas` on `data/org.shani.backup.gschema.xml` produces `gschemas.compiled` cleanly (verified), so the schema itself is valid — but the file ships under `data/`, not `/usr/share/glib-2.0/schemas/`, so running the app from source (`PYTHONPATH=src`) fails with `GLib-GIO-ERROR **: Settings schema 'org.shani.backup' is not installed` (exit 133) unless `GSETTINGS_SCHEMA_DIR` is pointed at a compiled copy. The PKGBUILD's `post_install` does the real compile at package time; this is expected for a source checkout, but don't read a clean `app.run()` from source as a pass signal.
 - **`list_snapshots` returned paths that did not exist, on every real
   filesystem — found 2026-10-14 by `slot-tests/backup-snapshots.sh` in
-  shani-testbed, on a real slot, and FIXED.** Shanios root is btrfs, so this is
+  shani-testbed, on a real slot, and FIXED.** Shani OS root is btrfs, so this is
   the main path and not an edge case. `btrfs subvolume list <path>` names every
   subvolume of the filesystem **relative to the subvolume that contains**
   `<path>` — not relative to `<path>`, and not relative to the filesystem root.

@@ -1,9 +1,9 @@
 # shani-backup
 
-Backup utility for Shanios: a CLI and GTK4 UI that manages **btrfs**
+Backup utility for Shani OS: a CLI and GTK4 UI that manages **btrfs**
 snapshots and directory backups.
 
-`shani-backup` is a Python desktop app consumed by the Shanios OS shell.
+`shani-backup` is a Python desktop app consumed by the Shani OS OS shell.
 It is **not** a web site and has no build step — install the package and
 run the CLI or launch the GTK4 window. The repo uses conventional commits
 (`commitizen` / `.cz.toml`) and Renovate for dependency updates.
@@ -14,7 +14,7 @@ run the CLI or launch the GTK4 window. The repo uses conventional commits
   subvolume (read-only or writable), backed by `btrfs.py`.
 - **Daily home snapshots** — `home.py` and `shani-backup-home.timer`: once a
   day, a read-only snapshot covering every home, kept in `/home/.snapshots`
-  (14 days, fewer when the disk is nearly full). On ShaniOS a home is a plain
+  (14 days, fewer when the disk is nearly full). On Shani OS a home is a plain
   folder inside the `@home` subvolume, so those are covered by one snapshot of
   `/home` in which each home keeps its own owner and mode; a home that is its
   own subvolume (`useradd --btrfs-subvolume-home`) gets its own, in a folder
@@ -125,7 +125,7 @@ PYTHONPATH=src python3 -m shani_backup.cli --help
 
 ## Verification
 
-Per the Shanios contribution guide, changes are verified by running the
+Per the Shani OS contribution guide, changes are verified by running the
 real thing, not by reading the diff:
 
 ```bash
